@@ -1,0 +1,1056 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"></meta>
+    <title>Abhay Tiwari | Premium Professional Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com" rel="preconnect"></link>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"></link>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"></link>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></link>
+
+    <style>
+        :root {
+            --primary-navy: #0F172A;
+            --royal-blue: #1E40AF;
+            --sky-blue: #38BDF8;
+            --accent-gold: #C5A880; /* Added a premium hospitality hint */
+            --light-gray: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --card-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+            --hover-shadow: 0 20px 40px -10px rgba(30, 64, 175, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #EEF2F6 0%, #E2E8F0 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Micro-interactions & Global Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--royal-blue);
+            border-radius: 5px;
+        }
+
+        /* Layout Container */
+        .app-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            max-width: 1440px;
+            margin: 40px auto;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        /* ==========================================================================
+           SIDEBAR STYLING (Fixed-feel Left Column)
+           ========================================================================== */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .profile-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--royal-blue), var(--sky-blue));
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+        }
+
+        .profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .avatar-container:hover .profile-avatar {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .profile-card h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-card .tagline {
+            font-size: 14px;
+            color: var(--royal-blue);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .meta-info-list {
+            list-style: none;
+            text-align: left;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 20px;
+        }
+
+        .meta-info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .meta-info-item i {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(30, 64, 175, 0.1);
+            color: var(--royal-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .meta-info-item .label {
+            color: var(--text-muted);
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .meta-info-item .value {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Action Buttons */
+        .cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--royal-blue) 0%, var(--primary-navy) 100%);
+            color: #fff;
+            padding: 14px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: var(--primary-navy);
+            padding: 14px;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-gray);
+            border-color: var(--royal-blue);
+        }
+
+        /* ==========================================================================
+           MAIN CONTENT AREA STYLING
+           ========================================================================== */
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Glassmorphism Section Standard */
+        .premium-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .premium-section:hover {
+            box-shadow: var(--hover-shadow);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.03);
+            padding-bottom: 15px;
+        }
+
+        .section-header i {
+            font-size: 22px;
+            color: var(--royal-blue);
+            background: linear-gradient(135deg, rgba(30,64,175,0.15), rgba(56,189,248,0.1));
+            padding: 12px;
+            border-radius: var(--radius-md);
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-navy);
+            letter-spacing: -0.5px;
+        }
+
+        /* Hero Intent Area */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 64, 175, 0.9) 100%), url('photo.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            padding: 50px 40px;
+            border-radius: var(--radius-lg);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-banner .badge {
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid var(--sky-blue);
+            color: var(--sky-blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .hero-banner h3 {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 15px;
+            max-width: 600px;
+        }
+
+        .hero-banner p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15px;
+            font-weight: 300;
+            max-width: 650px;
+        }
+
+        /* Objective Block text alignment for elite posture */
+        .objective-text {
+            font-size: 15px;
+            color: var(--text-dark);
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Target Hotel Badge Elements */
+        .target-luxury-brands {
+            margin-top: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .brand-pill-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+        .brand-pill {
+            background: rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--primary-navy);
+        }
+
+        /* Timeline Element Architecture */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--royal-blue), rgba(56, 189, 248, 0.2));
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -30px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            border: 4px solid var(--royal-blue);
+            box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.15);
+            transition: var(--transition);
+        }
+        .timeline-item:hover .timeline-dot {
+            background: var(--sky-blue);
+            transform: scale(1.2);
+        }
+        .timeline-content {
+            background: rgba(255,255,255,0.4);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: var(--transition);
+        }
+        .timeline-content:hover {
+            transform: translateX(5px);
+            background: rgba(255,255,255,0.8);
+        }
+        .time-meta {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--royal-blue);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .timeline-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-navy);
+        }
+        .timeline-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        /* Skill Grid Architecture */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        .skill-group-title {
+            grid-column: span 2;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--royal-blue);
+            font-weight: 600;
+            margin-top: 10px;
+            border-left: 3px solid var(--royal-blue);
+            padding-left: 8px;
+        }
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .skill-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .skill-bar-bg {
+            height: 8px;
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--royal-blue), var(--sky-blue));
+            border-radius: 4px;
+            width: 0; /* Dynamic injection via JS */
+            transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        /* Experience Empty/Fresher Elite Card */
+        .fresher-card {
+            border: 2px dashed rgba(30, 64, 175, 0.15);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            text-align: center;
+            background: rgba(30, 64, 175, 0.01);
+            transition: var(--transition);
+        }
+        .fresher-card:hover {
+            border-color: var(--royal-blue);
+            background: rgba(30, 64, 175, 0.03);
+        }
+        .fresher-icon {
+            font-size: 36px;
+            color: var(--royal-blue);
+            margin-bottom: 15px;
+        }
+        .fresher-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-navy);
+            margin-bottom: 8px;
+        }
+        .fresher-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Language Badges */
+        .lang-container {
+            display: flex;
+            gap: 15px;
+        }
+        .lang-card {
+            flex: 1;
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 15px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .lang-name {
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .lang-level {
+            font-size: 12px;
+            background: rgba(30, 64, 175, 0.1);
+            color: var(--royal-blue);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        /* Declaration & Signature Block */
+        .declaration-box {
+            font-style: italic;
+            color: var(--text-dark);
+            font-size: 14px;
+            line-height: 1.7;
+            position: relative;
+            padding-left: 20px;
+            border-left: 3px solid var(--accent-gold);
+        }
+        .signature-block {
+            margin-top: 30px;
+            display: flex;
+            justify-content: flex-end;
+            text-align: right;
+        }
+        .sig-line {
+            border-top: 1px solid var(--text-muted);
+            width: 200px;
+            margin-top: 40px;
+            padding-top: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* Footer System */
+        footer {
+            grid-column: span 2;
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE VIEWPORT BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+                margin: 20px auto;
+            }
+            aside {
+                position: relative;
+                top: 0;
+            }
+            footer {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .skill-group-title {
+                grid-column: span 1;
+            }
+            .premium-section {
+                padding: 25px;
+            }
+            .hero-banner h3 {
+                font-size: 24px;
+            }
+            .lang-container {
+                flex-direction: column;
+            }
+        }
+
+        /* ==========================================================================
+           ADVANCED PRINT ENGINE ARCHITECTURE (A4 Compliant Configuration)
+           ========================================================================== */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                font-size: 12pt;
+            }
+
+            .app-container {
+                display: block !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            aside {
+                width: 100% !important;
+                margin-bottom: 20px !important;
+            }
+
+            .profile-card {
+                background: none !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                text-align: left !important;
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 30px !important;
+            }
+
+            .profile-card::before,
+            .cta-group,
+            ::-webkit-scrollbar,
+            .fresher-icon,
+            .section-header i {
+                display: none !important;
+            }
+
+            .avatar-container {
+                margin: 0 !important;
+                width: 100px !important;
+                height: 100px !important;
+            }
+
+            .meta-info-list {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 10px !important;
+                border-top: none !important;
+                padding-top: 0 !important;
+                width: 100% !important;
+            }
+
+            .meta-info-item {
+                margin-bottom: 0 !important;
+            }
+
+            .meta-info-item i {
+                display: none !important;
+            }
+
+            .hero-banner {
+                background: none !important;
+                color: #000 !important;
+                padding: 0 !important;
+                margin-bottom: 20px !important;
+                box-shadow: none !important;
+            }
+
+            .hero-banner h3, .hero-banner p {
+                color: #000 !important;
+                max-width: 100% !important;
+            }
+
+            .premium-section {
+                background: none !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin-bottom: 25px !important;
+                page-break-inside: avoid;
+            }
+
+            .section-header {
+                margin-bottom: 10px !important;
+                padding-bottom: 5px !important;
+                border-bottom: 2px solid #000 !important;
+            }
+
+            .section-header h2 {
+                font-size: 16pt !important;
+                color: #000 !important;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 15px !important;
+            }
+
+            .skill-bar-bg {
+                background: #e2e8f0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .skill-bar-fill {
+                background: #1E40AF !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .timeline-content {
+                background: none !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+
+            .timeline::before {
+                background: #000 !important;
+            }
+
+            .timeline-dot {
+                border-color: #000 !important;
+            }
+
+            .lang-card {
+                background: none !important;
+                border: 1px solid #ccc !important;
+                padding: 5px 10px !important;
+            }
+
+            footer {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside>
+            <div class="profile-card">
+                <div class="avatar-container">
+                    <img alt="Abhay Tiwari" class="profile-avatar" onerror="this.src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1277V3V2PWSn-yv074qgucUlc3fBMkTfFiWrNIn9qu4dTQCEzguw5woYRrzQtB6G19eDgNM81ICtMSLVHgDayWcUacqfUJrvbYfIDeM86j1yvMg8Kn1jz9XfHEYyfSFyTMnlx1sGPaAshz8y-SUkePA2qA61cE5HuWbusUPMvDGKhY7kYxrUDTRa4occ/s1254/1000271071.png'" src="photo.jpg" />
+                </div>
+                <h1>Abhay Tiwari</h1>
+                <div class="tagline">Hospitality Professional</div>
+                
+                <ul class="meta-info-list">
+                    <li class="meta-info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <span class="label">Phone</span>
+                            <span class="value">+91 7320064400</span>
+                        </div>
+                    </li>
+                    <li class="meta-info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <span class="label">Email</span>
+                            <span class="value" style="word-break: break-all;">abhaytiwari7320@gmail.com</span>
+                        </div>
+                    </li>
+                    <li class="meta-info-item">
+                        <i class="fa-solid fa-cake-candles"></i>
+                        <div>
+                            <span class="label">Born</span>
+                            <span class="value">06 February 2006</span>
+                        </div>
+                    </li>
+                    <li class="meta-info-item">
+                        <i class="fa-solid fa-globe"></i>
+                        <div>
+                            <span class="label">Nationality</span>
+                            <span class="value">Indian</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="cta-group">
+                    <a class="btn-primary" href="mailto:abhaytiwari7320@gmail.com">
+                        <i class="fa-solid fa-paper-plane"></i> Contact Me
+                    </a>
+                    <button class="btn-secondary" onclick="window.print()">
+                        <i class="fa-solid fa-print"></i> Print / Save PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="premium-section reveal">
+                <div class="section-header" style="margin-bottom: 20px;">
+                    <i class="fa-solid fa-language"></i>
+                    <h2>Languages</h2>
+                </div>
+                <div class="lang-container">
+                    <div class="lang-card">
+                        <span class="lang-name">Hindi</span>
+                        <span class="lang-level">Native</span>
+                    </div>
+                    <div class="lang-card">
+                        <span class="lang-name">English</span>
+                        <span class="lang-level">Basic</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main>
+            <div class="hero-banner reveal">
+                <span class="badge">Available for Hire</span>
+                <h3>Transforming First Impressions into Lasting Relationships</h3>
+                <p>Bringing structured computer execution and meticulous administrative excellence to premium front-office settings.</p>
+            </div>
+
+            <section class="premium-section reveal">
+                <div class="section-header">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <h2>Career Objective</h2>
+                </div>
+                <p class="objective-text">
+                    A hardworking, disciplined and quick learner seeking a position as Receptionist, Front Office Executive or Office Assistant. I have completed 12th and a Diploma in Computer Applications (DCA). I am eager to contribute to the organization with my communication skills, computer knowledge and positive attitude while continuously learning and growing professionally.
+                </p>
+                <div class="target-luxury-brands">
+                    <span class="brand-pill-title">Target Operational Environments:</span>
+                    <span class="brand-pill">Taj Hotels</span>
+                    <span class="brand-pill">Marriott</span>
+                    <span class="brand-pill">Radisson</span>
+                    <span class="brand-pill">ITC Hotels</span>
+                    <span class="brand-pill">Corporate Hubs</span>
+                </div>
+            </section>
+
+            <section class="premium-section reveal">
+                <div class="section-header">
+                    <i class="fa-solid fa-sliders"></i>
+                    <h2>Skills &amp; Proficiencies</h2>
+                </div>
+                <div class="skills-grid">
+                    
+                    <div class="skill-group-title">Technical &amp; Computer Applications</div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span>MS Word (Documentation)</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-progress="90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span>MS Excel (Data &amp; Tracking)</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-progress="85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span>MS PowerPoint (Presentations)</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-progress="80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span>Internet &amp; Email Handling</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-progress="95%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-group-title">Front Office &amp; Operations</div>
+
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span>Customer Service Excellence</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-progress="90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span>Communication Skills</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-progress="85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span>Office Documentation</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-progress="88%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span>Time Management &amp; Adaptability</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-progress="95%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="premium-section reveal">
+                <div class="section-header">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h2>Education Timeline</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="time-meta">Technical Specialization</span>
+                            <h3 class="timeline-title">Diploma in Computer Applications (DCA)</h3>
+                            <p class="timeline-sub">Advanced Computing Institute Ecosystem</p>
+                            <p style="color: var(--text-muted); font-size: 13px;">Comprehensive focus on enterprise office suites, internet communications, network protocols, data entry mechanics, and administrative tool management.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="time-meta">Senior Secondary Academic Degree</span>
+                            <h3 class="timeline-title">12th Standard</h3>
+                            <p class="timeline-sub">Bihar School Examination Board (BSEB)</p>
+                            <p style="color: var(--text-muted); font-size: 13px;">Acquired foundational training in logic systems, lingual arts, organizational workflows, and social group collaboration.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="premium-section reveal">
+                <div class="section-header">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <h2>Professional Experience</h2>
+                </div>
+                <div class="fresher-card">
+                    <i class="fa-solid fa-wand-magic-sparkles fresher-icon"></i>
+                    <h4>Ready to Deliver Immediate Corporate Value</h4>
+                    <p>Enthusiastic and adaptable professional status. Prepared to apply technical training from the Computer Applications Diploma and natural communications infrastructure to premium high-pace corporate registries or boutique hotel front desks.</p>
+                </div>
+            </section>
+
+            <section class="premium-section reveal">
+                <div class="section-header">
+                    <i class="fa-solid fa-signature"></i>
+                    <h2>Legal &amp; Declarations</h2>
+                </div>
+                <div class="declaration-box">
+                    I hereby declare that the information provided above is true and correct to the best of my knowledge and professional integrity.
+                </div>
+                <div class="signature-block">
+                    <div>
+                        <div class="sig-line">Abhay Tiwari</div>
+                        <div style="color: var(--text-muted); font-size: 11px; margin-top: 2px;">Applicant Signature</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            © 2026 Abhay Tiwari. Created with standard glassmorphic templates for top tier hospitality applications. All Rights Reserved.
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Intersection Observer for Premium Reveal Animations ---
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        
+                        // Internal check if this contains skill bars to trigger their cascade animations
+                        const skillBars = entry.target.querySelectorAll('.skill-bar-fill');
+                        if(skillBars.length > 0) {
+                            skillBars.forEach(bar => {
+                                const destinationWidth = bar.getAttribute('data-progress');
+                                bar.style.width = destinationWidth;
+                            });
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+
+            // Fallback: trigger activation for elements instantly visible above fold
+            setTimeout(() => {
+                const initialVisible = document.querySelector('.hero-banner');
+                if(initialVisible) initialVisible.classList.add('active');
+                
+                const profile = document.querySelector('.profile-card');
+                if(profile) profile.style.opacity = '1';
+            }, 200);
+        });
+    </script>
+</body>
+</html>
